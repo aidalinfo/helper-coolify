@@ -10,16 +10,14 @@ Un CLI minimal pour piloter l'API Coolify : changer la branche Git d'une applica
 
 ## Variables d'environnement
 
-Exportez ces variables avant d'utiliser le CLI (ou fournissez-les via `--url` / `--token`).
-
 ```bash
 export COOLIFY_URL="https://coolify.exemple.com/api/v1"
 export COOLIFY_TOKEN="token-secret"
-# optionnel : pour activer les logs de debug
+# optionnel : activer les logs de debug
 export LOG_LEVEL=debug
 ```
 
-## Installation rapide
+## Installation locale
 
 ```bash
 pnpm install
@@ -28,45 +26,17 @@ pnpm run build
 
 ## Utilisation via `npx`
 
-Sans installation locale, vous pouvez invoquer le CLI directement depuis GitHub :
+Sans installation :
 
 ```bash
-# via HTTPS
 LOG_LEVEL=debug npx github:aidalinfo/helper-coolify --help
-
-# via SSH (si votre clé GitHub est configurée)
+# ou via SSH
 LOG_LEVEL=debug npx git+ssh://git@github.com/aidalinfo/helper-coolify.git --help
-```
-
-Toutes les commandes fonctionnent ensuite de la même façon :
-
-```bash
-npx github:aidalinfo/helper-coolify app set-branch \
-  --project beta-pulsemyit \
-  --environment production \
-  --repository aidalinfo/ms-admin-provider \
-  --branch cycle-2025-41 \
-  --redeploy --force
 ```
 
 ## Commandes principales
 
-### `app set-branch`
-
-Change la branche Git d'une application et, si demandé, redéploie immédiatement.
-
-Paramètres requis :
-- `--project <nom>` : nom du projet Coolify
-- `--environment <nom>` : environnement cible dans le projet
-- `--repository <organisation/repo>` : dépôt Git tel qu'enregistré dans Coolify (ex. `aidalinfo/ms-admin-provider`)
-- `--branch <nom>` : nouvelle branche de référence
-
-Options :
-- `--redeploy` : déclenche `/deploy?uuid=<app_uuid>` après la mise à jour
-- `--force` (ou `--force-redeploy`) : force un rebuild sans cache
-- `--url`, `--token` : surchargent respectivement `COOLIFY_URL`, `COOLIFY_TOKEN`
-
-Exemple complet :
+### Changer la branche et redeployer (optionnel)
 
 ```bash
 helper-coolify app set-branch \
@@ -77,24 +47,33 @@ helper-coolify app set-branch \
   --redeploy --force
 ```
 
-### Autres commandes
+- `--redeploy` déclenche `/deploy?uuid=...`
+- `--force` force un rebuild sans cache
+- `--url`, `--token` permettent de surcharger les variables d'environnement
 
-Les commandes suivantes servent de base et peuvent être étendues :
-- `create application <nom>` : placeholder d'exemple
-- (à venir) `app find`, `app update`, `app create` pour automatiser toute la gestion des applications
+### Redéployer une application existante
+
+```bash
+helper-coolify app redeploy \
+  --project beta-pulsemyit \
+  --environment production \
+  --repository aidalinfo/ms-admin-provider \
+  --force
+```
+
+Utilisez `--force` uniquement si vous avez besoin de reconstruire sans cache.
 
 ## Logs
 
-- `LOG_LEVEL=debug` affiche la traçabilité complète (projet trouvé, dépôt détecté, UUID de déploiement…).
-- Valeur par défaut : `info` (messages essentiels seulement).
+`LOG_LEVEL=debug` affiche la traçabilité complète (projet trouvé, dépôt détecté, UUID de déploiement). Niveau par défaut : `info`.
 
 ## Développement
 
 ```bash
-pnpm dev       # lance le CLI en mode développement (tsx)
+pnpm dev       # exécute le CLI via tsx
 pnpm run build # compile TypeScript vers dist/
 ```
 
 ## Licence
 
-Licence ISC. Voir `package.json` pour plus de détails.
+Licence ISC.
