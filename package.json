@@ -1,0 +1,32 @@
+{
+  "name": "helper-coolify",
+  "version": "1.0.0",
+  "description": "CLI helper pour l'API Coolify",
+  "type": "module",
+  "main": "./dist/cli.js",
+  "bin": {
+    "helper-coolify": "./bin/cli.js",
+    "hc": "./bin/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "prepare": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "coolify",
+    "cli"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.0",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.2"
+  }
+}
